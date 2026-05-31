@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeRank Runner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">CodeRank</p>
+          <h1>CodeRank Runner</h1>
+        </div>
+        <div class="top-actions">
+          <button id="runnerTab" class="nav-button active" type="button">Runner</button>
+          <button id="historyTab" class="nav-button" type="button">Submissions</button>
+          <span id="apiStatus" class="connection">Connecting</span>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div>
+          <p id="authState" class="auth-state">Continue as guest or login to save submissions.</p>
+        </div>
+        <form id="authForm" class="auth-form">
+          <input id="nameInput" type="text" placeholder="Name" autocomplete="name" />
+          <input id="emailInput" type="email" placeholder="Email" autocomplete="email" required />
+          <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" required />
+          <button id="loginBtn" type="button">Login</button>
+          <button id="registerBtn" class="secondary" type="button">Register</button>
+          <button id="logoutBtn" class="secondary hidden" type="button">Logout</button>
+        </form>
+      </section>
+
+      <section id="runnerView" class="workspace">
+        <div class="editor-panel">
+          <div class="toolbar">
+            <div class="field-inline">
+              <label for="language">Language</label>
+              <select id="language"></select>
+            </div>
+            <button id="runBtn" type="button">Run Code</button>
+            <button id="resetBtn" class="secondary" type="button">Reset</button>
+            <span id="runnerStatus" class="run-state">Ready</span>
+          </div>
+          <textarea id="code" spellcheck="false"></textarea>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-head">
+            <label for="stdin">Input</label>
+            <span>stdin</span>
+          </div>
+          <textarea id="stdin" spellcheck="false"></textarea>
+
+          <div class="result-head">
+            <h2>Output</h2>
+            <span id="meta">Ready</span>
+          </div>
+          <pre id="output">Run code to see the result.</pre>
+        </aside>
+      </section>
+
+      <section id="historyView" class="submissions-panel hidden">
+        <div class="submissions-head">
+          <div>
+            <p class="eyebrow">Submissions</p>
+            <h2>Your Execution History</h2>
+          </div>
+          <button id="refreshHistoryBtn" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="historyList" class="history-list">
+          Login to view your saved submissions.
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

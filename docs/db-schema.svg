@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="660" viewBox="0 0 1320 660" role="img" aria-labelledby="title desc">
+  <title id="title">CodeRank Database Schema</title>
+  <desc id="desc">MongoDB users and executions collections with relationship and indexes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg{fill:#f8fafc}.table{fill:#fff;stroke:#94a3b8;stroke-width:2}.head{fill:#1f2937}
+      .title{fill:#fff;font:800 20px Arial,sans-serif;text-anchor:middle}.field{fill:#1f2937;font:16px Arial,sans-serif}.pk{fill:#1d4ed8;font-weight:800}.fk{fill:#b45309;font-weight:800}.unique{fill:#047857;font-weight:800}
+      .rel{fill:none;stroke:#64748b;stroke-width:2.6;marker-end:url(#arrow)}.label{fill:#475569;font:700 16px Arial,sans-serif}.note{fill:#fff;stroke:#cbd5e1;stroke-width:2}.note-title{fill:#0f172a;font:800 18px Arial,sans-serif;text-anchor:middle}.note-text{fill:#475569;font:15px Arial,sans-serif;text-anchor:middle}.line{stroke:#cbd5e1;stroke-width:1.5}.small{fill:#475569;font:800 15px Arial,sans-serif}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1320" height="660" rx="12"/>
+  <text x="40" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#0f172a">CodeRank Database Schema</text>
+
+  <rect class="table" x="60" y="80" width="365" height="430" rx="8"/>
+  <rect class="head" x="60" y="80" width="365" height="56" rx="8"/>
+  <text class="title" x="242" y="115">users</text>
+  <text class="field pk" x="92" y="168">_id: ObjectId primary key</text>
+  <text class="field" x="92" y="202">name: String required minlength 2</text>
+  <text class="field unique" x="92" y="236">email: String required unique lowercase</text>
+  <text class="field" x="92" y="270">passwordHash: String select false</text>
+  <text class="field" x="92" y="304">role: enum user | admin</text>
+  <text class="field" x="92" y="338">createdAt: Date auto</text>
+  <text class="field" x="92" y="372">updatedAt: Date auto</text>
+  <line class="line" x1="90" y1="398" x2="395" y2="398"/>
+  <text class="small" x="92" y="430">Indexes</text>
+  <text class="field" x="92" y="462">email unique index</text>
+
+  <rect class="table" x="820" y="45" width="440" height="560" rx="8"/>
+  <rect class="head" x="820" y="45" width="440" height="56" rx="8"/>
+  <text class="title" x="1040" y="80">executions</text>
+  <text class="field pk" x="852" y="132">_id: ObjectId primary key</text>
+  <text class="field fk" x="852" y="166">user: ObjectId ref users nullable</text>
+  <text class="field" x="852" y="200">language: String required indexed</text>
+  <text class="field" x="852" y="234">code: String required</text>
+  <text class="field" x="852" y="268">stdin: String default empty</text>
+  <text class="field" x="852" y="302">stdout: String default empty</text>
+  <text class="field" x="852" y="336">stderr: String default empty</text>
+  <text class="field" x="852" y="370">status: success | runtime_error | timeout | system_error</text>
+  <text class="field" x="852" y="404">exitCode: Number nullable</text>
+  <text class="field" x="852" y="438">durationMs: Number required</text>
+  <text class="field" x="852" y="472">error: String default empty</text>
+  <text class="field" x="852" y="506">runner: local | docker</text>
+  <text class="field" x="852" y="540">createdAt: Date auto</text>
+  <text class="field" x="852" y="574">updatedAt: Date auto</text>
+
+  <path class="rel" d="M425 166 C560 166 660 166 820 166"/>
+  <text class="label" x="520" y="142">authenticated user owns executions</text>
+  <text class="label" x="448" y="158">1</text>
+  <text class="label" x="785" y="158">N</text>
+
+  <rect class="note" x="500" y="250" width="230" height="170" rx="8"/>
+  <text class="note-title" x="615" y="285">History Rule</text>
+  <text class="note-text" x="615" y="318">Logged-in runs store user id.</text>
+  <text class="note-text" x="615" y="350">Guest runs can stay nullable.</text>
+  <text class="note-text" x="615" y="382">History query filters by user.</text>
+</svg>
