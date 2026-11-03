@@ -47,7 +47,7 @@ const executionSchema = new mongoose.Schema(
     },
     runner: {
       type: String,
-      enum: ["docker", "local"],
+      enum: ["docker", "local", "vercel-sandbox"],
       default: "docker",
     },
   },

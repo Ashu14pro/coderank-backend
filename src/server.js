@@ -15,4 +15,8 @@ async function startServer() {
   }
 }
 
-startServer();
+if (!env.isVercel) {
+  startServer();
+}
+
+module.exports = app;

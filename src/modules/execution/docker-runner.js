@@ -246,6 +246,11 @@ function formatLocalResult(result, startedAt) {
 }
 
 async function runCode(language, code, stdin = "") {
+  if (env.executionMode === "vercel") {
+    const { runInVercelSandbox } = require("./vercel-runner");
+    return runInVercelSandbox(language, code, stdin);
+  }
+
   if (env.executionMode === "docker") {
     return runInDocker(language, code, stdin);
   }

@@ -2,6 +2,7 @@ const express = require("express");
 const executionController = require("./execution.controller");
 const validate = require("../../middlewares/validate.middleware");
 const authMiddleware = require("../../middlewares/auth.middleware");
+const databaseMiddleware = require("../../middlewares/database.middleware");
 const { optionalAuthMiddleware } = require("../../middlewares/auth.middleware");
 const { executionLimiter } = require("../../middlewares/rateLimit.middleware");
 
@@ -15,6 +16,6 @@ router.post(
   validate(["language", "code"]),
   executionController.execute
 );
-router.get("/history", authMiddleware, executionController.history);
+router.get("/history", databaseMiddleware, authMiddleware, executionController.history);
 
 module.exports = router;

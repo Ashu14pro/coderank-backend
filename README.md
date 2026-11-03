@@ -54,6 +54,27 @@ For Docker-based language images:
 npm run docker:images
 ```
 
+## Deploy To Vercel
+
+CodeRank uses Vercel Sandbox for production code execution. Vercel automatically authenticates Sandbox through the deployed project's OIDC identity.
+
+```bash
+npx vercel
+npx vercel --prod
+```
+
+Recommended Vercel environment variables:
+
+```env
+EXECUTION_MODE=vercel
+VERCEL_SANDBOX_REGION=bom1
+EXECUTION_TIMEOUT_MS=15000
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_EXPIRES_IN=7d
+```
+
+Set `MONGO_URI` to a MongoDB Atlas connection string to enable registration, login, saved executions, and history. The public code runner works without MongoDB; completed guest runs are returned without persistence.
+
 ## Environment Variables
 
 ```env
@@ -64,6 +85,7 @@ JWT_SECRET=your_super_secret_key
 JWT_EXPIRES_IN=7d
 CLIENT_ORIGIN=http://localhost:5000
 EXECUTION_MODE=local
+VERCEL_SANDBOX_REGION=bom1
 DOCKER_NETWORK_DISABLED=true
 EXECUTION_TIMEOUT_MS=15000
 DOCKER_IMAGE_PULL_TIMEOUT_MS=180000
